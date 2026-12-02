@@ -5,7 +5,7 @@ lua54 'yes'
 name 'whip_chat'
 author 'Whippy'
 description 'whip-native chat. Drop-in replacement for the stock cfx `chat` resource.'
-version '1.2.0'
+version '1.2.1'
 whip_updates 'WHIPFX/whip_chat'   -- whip_core checks this repository's releases for a newer version
 
 -- stands in for the stock chat resource: resources that need `chat` work with it unchanged
