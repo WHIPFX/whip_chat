@@ -30,8 +30,16 @@ By hand, put `whip_chat` in your `resources` folder and add this line to `server
 ensure whip_chat
 ```
 
-Then remove `ensure chat`. If stock chat still starts, add `stop chat` after `ensure whip_chat`. With two chats
-running, every message shows twice and typing can get stuck.
+Then remove `ensure chat`. With two chats running, every message shows twice and typing can get stuck. If stock chat
+still starts, add `stop chat` **above** `ensure whip_chat`:
+
+```cfg
+stop chat
+ensure whip_chat
+```
+
+Never below it. whip_chat answers to the name `chat` (so resources made for stock chat work with it), so a `stop chat`
+after `ensure whip_chat` stops whip_chat itself whenever stock chat isn't running, and the server has no chat.
 
 ## For players
 

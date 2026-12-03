@@ -456,8 +456,10 @@ end
 local function warnOtherChat(res)
     print(('^1[whip_chat] %s is another chat, running beside whip_chat: every message shows twice, in two chat boxes,'
         .. ' and T opens both, so typing can get stuck^0'):format(res))
+    -- Above, never below: whip_chat answers to `chat` too, so a "stop chat" after "ensure whip_chat" stops whip_chat
+    -- whenever stock chat isn't running.
     print(('^1[whip_chat] fix: type "stop %s" in this console, and take "ensure %s" out of server.cfg (if it still'
-        .. ' starts, put "stop %s" after "ensure whip_chat")^0'):format(res, res, res))
+        .. ' starts, put "stop %s" ABOVE "ensure whip_chat": below it, it can stop whip_chat)^0'):format(res, res, res))
 end
 
 -- Whichever starts first: the ones already running now, the rest as they start.
